@@ -92,8 +92,8 @@ td a{color:var(--aqua-deep)}
       <label for="f-zip">ZIP<select id="f-zip"></select></label>
       <label for="f-conf">Confidence<select id="f-conf"></select></label>
       <label for="f-type">Home type<select id="f-type"></select></label>
+      <label for="f-maps">Pool type<select id="f-maps"></select></label>
       <label for="f-new">Pool age<select id="f-new"><option value="">Any</option><option value="2022">Built 2022 or later (permit)</option><option value="2016">Built 2016 or later (permit)</option></select></label>
-      <label for="f-maps">Google Maps check<select id="f-maps"></select></label>
       <button id="reset" type="button">Clear</button>
     </div>
     <div class="row" style="margin:12px 0"><span class="count" id="count"></span>
@@ -172,7 +172,7 @@ td a{color:var(--aqua-deep)}
     function uniq(i){ var s = {}; R.forEach(function(r){ s[r[i]] = (s[r[i]] || 0) + 1; }); return s; }
     function fill(id, i, label, names){ var s = uniq(i), ks = Object.keys(s); if (names) ks.sort(function(a, b){ return a - b; }); else ks.sort();
       $(id).innerHTML = '<option value="">All ' + label + '</option>' + ks.map(function(k){ return '<option value="' + esc(k) + '">' + esc(names ? names[k] : (k || '(blank)')) + ' (' + n(s[k]) + ')</option>'; }).join(''); }
-    fill('f-city', I.city, 'cities'); fill('f-zip', I.zip, 'ZIPs'); fill('f-conf', I.conf, 'levels', CONF); fill('f-type', I.type, 'types'); fill('f-maps', I.maps, 'homes', MAPS.map(function(m){ return m || 'Not checked yet'; }));
+    fill('f-city', I.city, 'cities'); fill('f-zip', I.zip, 'ZIPs'); fill('f-conf', I.conf, 'levels', CONF); fill('f-type', I.type, 'types'); fill('f-maps', I.maps, 'pool types', MAPS.map(function(m){ return m || 'Not checked yet'; }));
     var view = R, shown = 300, sortCol = -1, sortDir = 1;
     function apply(){
       var q = $('q').value.trim().toUpperCase(), c = $('f-city').value, z = $('f-zip').value, cf = $('f-conf').value, ty = $('f-type').value, nw = $('f-new').value, mp = $('f-maps').value;
