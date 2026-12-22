@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Pool Leads | Sac City Pools</title>
+<style>
+:root{
+  --bg:#f2f8fa; --surface:#ffffff; --ink:#0a2e3f; --muted:#4f6b78; --rule:#cfe1e8;
+  --aqua:#0ea5c4; --aqua-deep:#0b7f98; --navy:#0a2e3f; --sun:#f5a524; --chip:#e3f3f8;
+  --good:#0f7a55; --warn:#9a5a14;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+header.top{background:var(--navy);color:#fff}
+header.top .in{max-width:1280px;margin:0 auto;padding:18px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+header.top h1{font-size:20px;margin:0;letter-spacing:.01em}
+header.top span{color:#a9d8e6;font-size:13px}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+main>*{min-width:0}
+.gate{max-width:420px;margin:12vh auto 0;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:26px;display:grid;gap:14px;box-shadow:0 8px 30px rgba(10,46,63,.08)}
+.gate h2{margin:0;font-size:20px}
+.gate p{margin:0;color:var(--muted)}
+label{display:grid;gap:4px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+input,select{font:15px var(--body);padding:9px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+button{font:600 14px var(--body);padding:10px 14px;border-radius:8px;border:1px solid var(--aqua-deep);background:var(--surface);color:var(--aqua-deep);cursor:pointer}
+button.primary{background:var(--aqua-deep);color:#fff}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.err{color:#b3261e;font-weight:600;min-height:1.4em}
+.check{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.bar input#q{width:min(300px,80vw)}
+.bar select{max-width:min(230px,80vw)}
+.count{color:var(--muted);font-variant-numeric:tabular-nums}
+.count b{color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--rule);text-align:left;white-space:nowrap;vertical-align:top}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);cursor:pointer;position:sticky;top:0;background:var(--surface)}
+th[data-dir="asc"]::after{content:" \25B2"} th[data-dir="desc"]::after{content:" \25BC"}
+td.num,th.num{text-align:right}
+td a{color:var(--aqua-deep)}
+.tag{display:inline-block;padding:1px 9px;border-radius:10px;background:var(--chip);font-size:13px;font-weight:600}
+.tag.c0{background:#d9f2e6;color:var(--good)} .tag.c1{background:#e3f3f8;color:var(--aqua-deep)}
+.tag.c2{background:#fdeccf;color:var(--warn)} .tag.c3{background:#eef2f4;color:var(--muted)} .tag.c4{background:#f4f4f4;color:#77858c}
+.note{color:var(--muted);font-size:13px;max-width:75ch}
+.about{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;max-width:85ch}
+.about h3{margin:14px 0 4px;font-size:16px} .about h3:first-child{margin-top:0}
+.about p,.about li{margin:4px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><h1>Sac City Pools &middot; Pool Leads</h1><span id="sub">Sacramento County</span></div></header>
+
+<main id="gate">
+  <form class="gate" id="gateform" autocomplete="off">
+    <h2>Private page</h2>
+    <p>Enter the password to open the lead list.</p>
+    <label for="pw">Password<input id="pw" type="password" required autofocus></label>
+    <label class="check" for="keep"><input id="keep" type="checkbox"> Remember on this device</label>
+    <button class="primary" id="go" type="submit">Open</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+</main>
+
+<main id="app" hidden>
+  <section class="stats" id="stats"></section>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="homes" aria-selected="true">Homes with pools</button>
+    <button role="tab" data-tab="zips" aria-selected="false">By ZIP code</button>
+    <button role="tab" data-tab="biz" aria-selected="false">Commercial pools</button>
+    <button role="tab" data-tab="about" aria-selected="false">About this data</button>
+    <button id="lock" type="button" style="margin-left:auto">Lock</button>
+  </nav>
+
+  <section id="t-homes">
+    <div class="bar">
+      <label for="q">Search address or street<input id="q" type="search" placeholder="e.g. FAIR OAKS BLVD"></label>
+      <label for="f-city">City<select id="f-city"></select></label>
+      <label for="f-zip">ZIP<select id="f-zip"></select></label>
+      <label for="f-conf">Confidence<select id="f-conf"></select></label>
+      <label for="f-type">Home type<select id="f-type"></select></label>
+      <label for="f-new">Pool age<select id="f-new"><option value="">Any</option><option value="2022">Built 2022 or later (permit)</option><option value="2016">Built 2016 or later (permit)</option></select></label>
+      <button id="reset" type="button">Clear</button>
+    </div>
+    <div class="row" style="margin:12px 0"><span class="count" id="count"></span>
+      <button class="primary" id="save" type="button">Save these rows as CSV</button></div>
+    <div class="tbl"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="row" style="margin-top:12px"><button id="more" type="button">Show 500 more</button></div>
+    <p class="note">"Map" opens the address in Google Maps. "Aerial" opens Google's satellite view on the exact spot, to look at the pool yourself before knocking or mailing.</p>
+  </section>
+
+  <section id="t-zips" hidden>
+    <div class="tbl"><table><thead><tr><th>ZIP</th><th>City</th><th class="num">Homes</th><th class="num">Pools found</th><th class="num">Share with pool</th><th class="num">Confirmed</th><th class="num">Very likely</th><th class="num">Permit only</th><th class="num">Likely</th><th class="num">Possible</th></tr></thead><tbody id="ziprows"></tbody></table></div>
+    <p class="note">Click a ZIP to see its homes. "Homes" counts residential parcels in the ZIP.</p>
+  </section>
+
+  <section id="t-biz" hidden>
+    <p class="note">Public pools the county health department inspects: apartments, HOAs, hotels, gyms, schools. Each one already pays someone for upkeep or does it in-house. A recent violation or suspension can mean they are open to a new service.</p>
+    <div class="row" style="margin:10px 0"><label for="bq">Search<input id="bq" type="search" placeholder="name or street"></label><span class="count" id="bcount"></span></div>
+    <div class="tbl"><table><thead><tr><th>Facility</th><th>Address</th><th class="num">Pools and spas</th><th>Last inspection</th><th>Last result</th></tr></thead><tbody id="bizrows"></tbody></table></div>
+  </section>
+
+  <section id="t-about" hidden><div class="about" id="about"></div></section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var ITER = 600000, KEY = 'scp-leads-pw';
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function norm(p){ return p.trim().toLowerCase().replace(/\s+/g, ' '); }
+  var blob = null;
+
+  async function open(pw){
+    if (!blob) { var r = await fetch('data.bin', {cache: 'no-store'}); if (!r.ok) throw new Error('load'); blob = new Uint8Array(await r.arrayBuffer()); }
+    var salt = blob.slice(4, 20), iv = blob.slice(20, 32), body = blob.slice(32);
+    var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(pw)), 'PBKDF2', false, ['deriveKey']);
+    var key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: salt, iterations: ITER, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    var plain;
+    try { plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: iv}, key, body); } catch (e) { throw new Error('pw'); }
+    var stream = new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return JSON.parse(await new Response(stream).text());
+  }
+
+  $('gateform').addEventListener('submit', function(e){ e.preventDefault(); tryOpen($('pw').value, $('keep').checked); });
+  async function tryOpen(pw, keep){
+    $('err').textContent = ''; $('go').disabled = true; $('go').textContent = 'Opening...';
+    try {
+      var D = await open(pw);
+      try { sessionStorage.setItem(KEY, pw); if (keep) localStorage.setItem(KEY, pw); } catch (e) {}
+      start(D);
+    } catch (e) {
+      try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (x) {}
+      $('err').textContent = e.message === 'pw' ? 'That password is not right.' : 'Could not load the list. Check the connection and try again.';
+    }
+    $('go').disabled = false; $('go').textContent = 'Open';
+  }
+  try { var saved = sessionStorage.getItem(KEY) || localStorage.getItem(KEY); if (saved) tryOpen(saved, false); } catch (e) {}
+  $('lock').addEventListener('click', function(){ try { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
+
+  function start(D){
+    $('gate').hidden = true; $('app').hidden = false;
+    $('sub').textContent = D.county + ' \u00b7 updated ' + D.generated;
+    var R = D.rows, CONF = D.conf, I = {addr:0, city:1, zip:2, type:3, conf:4, water:5, built:6, last:7, lot:8, lat:9, lon:10, apn:11};
+    var n = function(x){ return Number(x).toLocaleString(); };
+    $('stats').innerHTML = D.stats.map(function(s){ return '<div class="stat"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>'; }).join('');
+    $('about').innerHTML = D.about;
+
+    // tabs
+    var tabs = document.querySelectorAll('.tabs [role=tab]');
+    function show(t){ tabs.forEach(function(b){ var on = b.dataset.tab === t; b.setAttribute('aria-selected', on); $('t-' + b.dataset.tab).hidden = !on; }); }
+    tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.tab); }); });
+
+    // homes
+    var HEAD = [['Address', I.addr], ['City', I.city], ['ZIP', I.zip], ['Home type', I.type], ['Confidence', I.conf], ['Water sq ft', I.water, 1], ['Pool built', I.built], ['Last pool permit', I.last], ['Lot sq ft', I.lot, 1], ['Look', -1]];
+    $('head').innerHTML = HEAD.map(function(h){ return '<th' + (h[2] ? ' class="num"' : '') + ' data-col="' + h[1] + '">' + h[0] + '</th>'; }).join('');
+    function uniq(i){ var s = {}; R.forEach(function(r){ s[r[i]] = (s[r[i]] || 0) + 1; }); return s; }
+    function fill(id, i, label, names){ var s = uniq(i), ks = Object.keys(s); if (names) ks.sort(function(a, b){ return a - b; }); else ks.sort();
+      $(id).innerHTML = '<option value="">All ' + label + '</option>' + ks.map(function(k){ return '<option value="' + esc(k) + '">' + esc(names ? names[k] : (k || '(blank)')) + ' (' + n(s[k]) + ')</option>'; }).join(''); }
+    fill('f-city', I.city, 'cities'); fill('f-zip', I.zip, 'ZIPs'); fill('f-conf', I.conf, 'levels', CONF); fill('f-type', I.type, 'types');
+    var view = R, shown = 300, sortCol = -1, sortDir = 1;
+    function apply(){
+      var q = $('q').value.trim().toUpperCase(), c = $('f-city').value, z = $('f-zip').value, cf = $('f-conf').value, ty = $('f-type').value, nw = $('f-new').value;
+      view = R.filter(function(r){
+        if (c && r[I.city] !== c) return false; if (z && r[I.zip] !== z) return false;
+        if (cf !== '' && String(r[I.conf]) !== cf) return false; if (ty && r[I.type] !== ty) return false;
+        if (nw && !(r[I.built] && r[I.built] >= nw)) return false;
+        if (q && r[I.addr].indexOf(q) < 0) return false; return true; });
+      if (sortCol >= 0) view = view.slice().sort(function(x, y){ var a = x[sortCol], b = y[sortCol]; return (a < b ? -1 : a > b ? 1 : 0) * sortDir; });
+      shown = 300; draw(); }
+    function draw(){
+      var h = '', m = Math.min(shown, view.length);
+      for (var i = 0; i < m; i++){ var r = view[i];
+        var full = r[I.addr] + ', ' + r[I.city] + ', CA ' + r[I.zip];
+        var map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(full);
+        var air = 'https://www.google.com/maps/@' + r[I.lat] + ',' + r[I.lon] + ',90m/data=!3m1!1e3';
+        h += '<tr><td>' + esc(r[I.addr] || 'Parcel ' + r[I.apn]) + '</td><td>' + esc(r[I.city]) + '</td><td>' + esc(r[I.zip]) + '</td><td>' + esc(r[I.type]) + '</td>'
+          + '<td><span class="tag c' + r[I.conf] + '">' + esc(CONF[r[I.conf]]) + '</span></td><td class="num">' + (r[I.water] ? n(r[I.water]) : '') + '</td>'
+          + '<td>' + esc(r[I.built]) + '</td><td>' + esc(r[I.last]) + '</td><td class="num">' + (r[I.lot] ? n(r[I.lot]) : '') + '</td>'
+          + '<td><a href="' + map + '" target="_blank" rel="noopener">Map</a> &middot; <a href="' + air + '" target="_blank" rel="noopener">Aerial</a></td></tr>'; }
+      $('rows').innerHTML = h;
+      $('count').innerHTML = '<b>' + n(view.length) + '</b> of ' + n(R.length) + ' homes' + (view.length > m ? ' &middot; showing first ' + n(m) : '');
+      $('more').hidden = view.length <= m; }
+    var t; $('q').addEventListener('input', function(){ clearTimeout(t); t = setTimeout(apply, 200); });
+    ['f-city', 'f-zip', 'f-conf', 'f-type', 'f-new'].forEach(function(k){ $(k).addEventListener('change', apply); });
+    $('reset').addEventListener('click', function(){ ['q', 'f-city', 'f-zip', 'f-conf', 'f-type', 'f-new'].forEach(function(k){ $(k).value = ''; }); apply(); });
+    $('more').addEventListener('click', function(){ shown += 500; draw(); });
+    document.querySelectorAll('#head th').forEach(function(th){ var col = +th.dataset.col; if (col < 0) { th.style.cursor = 'default'; return; } th.tabIndex = 0;
+      function go(){ sortDir = sortCol === col ? -sortDir : 1; sortCol = col; document.querySelectorAll('#head th').forEach(function(x){ delete x.dataset.dir; }); th.dataset.dir = sortDir > 0 ? 'asc' : 'desc'; apply(); }
+      th.addEventListener('click', go); th.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
+    $('save').addEventListener('click', function(){
+      var cols = ['address', 'city', 'state', 'zip', 'home_type', 'confidence', 'water_sqft', 'pool_built', 'last_pool_permit', 'lot_sqft', 'latitude', 'longitude', 'parcel_number'];
+      var q = function(v){ v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+      var lines = [cols.join(',')];
+      view.forEach(function(r){ lines.push([r[I.addr], r[I.city], 'CA', r[I.zip], r[I.type], CONF[r[I.conf]], r[I.water] || '', r[I.built], r[I.last], r[I.lot] || '', r[I.lat], r[I.lon], "'" + r[I.apn]].map(q).join(',')); });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], {type: 'text/csv'})); a.download = 'pool-leads.csv'; a.click(); });
+    apply();
+
+    // zips
+    $('ziprows').innerHTML = D.zips.map(function(z){ return '<tr><td><a href="#" data-zip="' + esc(z[0]) + '">' + esc(z[0]) + '</a></td><td>' + esc(z[1]) + '</td><td class="num">' + n(z[2]) + '</td><td class="num">' + n(z[3]) + '</td><td class="num">' + (z[2] ? (100 * z[3] / z[2]).toFixed(1) + '%' : '') + '</td>' + z[4].map(function(v){ return '<td class="num">' + n(v) + '</td>'; }).join('') + '</tr>'; }).join('');
+    $('ziprows').addEventListener('click', function(e){ var z = e.target.dataset && e.target.dataset.zip; if (!z) return; e.preventDefault(); $('reset').click(); $('f-zip').value = z; apply(); show('homes'); });
+
+    // commercial
+    function drawBiz(){ var q = $('bq').value.trim().toUpperCase();
+      var v = D.commercial.filter(function(b){ return !q || (b[0] + ' ' + b[1]).toUpperCase().indexOf(q) >= 0; });
+      $('bcount').innerHTML = '<b>' + n(v.length) + '</b> sites';
+      $('bizrows').innerHTML = v.slice(0, 2000).map(function(b){ return '<tr><td>' + esc(b[0]) + '</td><td><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(b[1] + ', CA') + '">' + esc(b[1]) + '</a></td><td class="num">' + esc(b[2]) + '</td><td>' + esc(b[3]) + '</td><td>' + esc(b[4]) + '</td></tr>'; }).join(''); }
+    $('bq').addEventListener('input', drawBiz); drawBiz();
+  }
+})();
+</script>
+</body>
+</html>
